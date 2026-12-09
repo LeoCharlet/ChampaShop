@@ -78,6 +78,7 @@ useSeoMeta({
         <button type="button" class="btn add-to-cart" :disabled="isOutOfStock" @click="onAddToCart">
           {{ isOutOfStock ? 'Indisponible' : 'Ajouter au panier' }}
         </button>
+        <CompareToggle :product-id="item.id" :product-title="item.title" />
         <p class="cart-feedback" role="status">
           <template v-if="cartMessage">
             {{ cartMessage }} <NuxtLink to="/panier">Voir le panier</NuxtLink>
