@@ -25,6 +25,10 @@ if (error.value || !product.value) {
 
 // À partir d'ici, le produit existe forcément
 const item = computed(() => product.value!)
+
+// F7 : seule une fiche existante entre dans l'historique (les 404 ont levé une erreur plus haut).
+// Exécuté au rendu serveur : le cookie est à jour dès la réponse HTML.
+useRecentlyViewedStore().add(productId)
 const discount = computed(() => Math.round(item.value.discountPercentage))
 const isOutOfStock = computed(() => item.value.stock <= 0)
 
@@ -119,6 +123,8 @@ useSeoMeta({
         </li>
       </ul>
     </section>
+
+    <RecentlyViewed :exclude-id="item.id" />
   </article>
 </template>
 
