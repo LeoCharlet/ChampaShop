@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { parseCatalogQuery, toRouteQuery } from '../../app/utils/catalog-query'
+import {
+  getCatalogReturnLink,
+  parseCatalogQuery,
+  toRouteQuery,
+} from '../../app/utils/catalog-query'
 
 describe('parseCatalogQuery', () => {
   it('retourne les valeurs par défaut pour une URL vide', () => {
@@ -96,5 +100,34 @@ describe('toRouteQuery', () => {
       page: '2',
     }
     expect(toRouteQuery(parseCatalogQuery(raw))).toEqual(raw)
+  })
+})
+
+// Non-régression issue #18 : « Retour au catalogue » perdait filtres, tri et page
+describe('getCatalogReturnLink', () => {
+  it("restaure la catégorie et la page d'origine (scénario de l'issue #18)", () => {
+    expect(getCatalogReturnLink({ category: 'beauty', page: '2' })).toEqual({
+      path: '/produits',
+      query: { category: 'beauty', page: '2' },
+    })
+  })
+
+  it('restaure recherche, tri et prix', () => {
+    expect(
+      getCatalogReturnLink({ q: 'mascara', sortBy: 'price', order: 'desc', minPrice: '5' }),
+    ).toEqual({
+      path: '/produits',
+      query: { q: 'mascara', sortBy: 'price', order: 'desc', minPrice: '5' },
+    })
+  })
+
+  it('revient au catalogue sans filtre si la fiche est ouverte directement', () => {
+    expect(getCatalogReturnLink({})).toEqual({ path: '/produits', query: {} })
+  })
+
+  it('ignore les paramètres inconnus ou invalides', () => {
+    expect(
+      getCatalogReturnLink({ redirect: 'https://evil.example', page: 'abc', category: '<x>' }),
+    ).toEqual({ path: '/produits', query: {} })
   })
 })
