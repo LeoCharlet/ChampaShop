@@ -26,6 +26,9 @@ const rating = computed(() => props.product.rating.toFixed(1))
         <span aria-hidden="true">★</span> {{ rating }}<span class="sr-only"> sur 5</span>
       </p>
     </div>
+    <div class="card-actions">
+      <CompareToggle :product-id="product.id" :product-title="product.title" />
+    </div>
   </article>
 </template>
 
@@ -117,5 +120,9 @@ const rating = computed(() => props.product.rating.toFixed(1))
 
 .card-rating {
   color: var(--color-muted);
+}
+
+.card-actions {
+  padding: 0 1rem 1rem;
 }
 </style>
