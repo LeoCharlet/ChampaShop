@@ -28,6 +28,9 @@ const item = computed(() => product.value!)
 const discount = computed(() => Math.round(item.value.discountPercentage))
 const isOutOfStock = computed(() => item.value.stock <= 0)
 
+// Retour au catalogue avec les filtres, le tri et la page d'origine (issue #18)
+const catalogLink = computed(() => getCatalogReturnLink(route.query))
+
 // Ajout au panier (F3) : le store refuse de dépasser le stock et explique pourquoi
 const cart = useCartStore()
 const cartMessage = ref<string | null>(null)
@@ -50,7 +53,7 @@ useSeoMeta({
 
 <template>
   <article class="product">
-    <NuxtLink to="/produits" class="back">← Retour au catalogue</NuxtLink>
+    <NuxtLink :to="catalogLink" class="back">← Retour au catalogue</NuxtLink>
 
     <div class="product-layout">
       <ProductGallery :images="item.images" :title="item.title" />
