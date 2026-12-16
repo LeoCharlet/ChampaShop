@@ -4,6 +4,21 @@ Toutes les évolutions notables du projet sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [0.2.0] - Semaine 2
+
+### Ajouté
+
+- **Comparateur** (`/comparer?ids=…`) : jusqu'à 3 produits côte à côte, sélection persistée en
+  cookie, lien partageable, meilleures valeurs signalées par un texte, option « Afficher uniquement
+  les différences ». Tableau accessible, utilisable au clavier et sur mobile.
+- **Produits vus récemment** : les 10 dernières fiches consultées, sur l'accueil et en bas de la
+  fiche produit, présentes dès le rendu serveur. Bouton « Effacer l'historique ».
+
+### Corrigé
+
+- Fins de ligne LF imposées par `.gitattributes` : `npm run format:check` passe aussi sous
+  Windows (#24).
+
 ## [0.1.1] - Hotfix semaine 2
 
 ### Corrigé

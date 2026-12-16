@@ -7,15 +7,15 @@ Les données (produits, utilisateurs, authentification) viennent de l'API [Dummy
 
 ## Équipe et répartition des rôles
 
-| Membre    | Fonctionnalités                                  | Autres responsabilités                                                     |
-| --------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
-| Léo       | F1 Catalogue, F3 Panier, F4 Moteur de promotions | Outillage (lint, typecheck, tests), CI GitHub Actions, déploiement Netlify |
-| Alexandra | F2 Fiche produit, F5 Authentification            | README, template de PR, CHANGELOG, préparation de la release               |
+| Membre    | Fonctionnalités                                                                    | Autres responsabilités                                                                                 |
+| --------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Léo       | F1 Catalogue, F3 Panier, F4 Moteur de promotions, F6 Comparateur, F7 Vus récemment | Outillage (lint, typecheck, tests), CI GitHub Actions, déploiement Netlify, hotfix v0.1.1              |
+| Alexandra | F2 Fiche produit, F5 Authentification                                              | README, template de PR, CHANGELOG, préparation des releases, reviews de la semaine 2, fins de ligne LF |
 
 ## Stack
 
 - Nuxt 4 (rendu côté serveur), Vue 3 `<script setup>`, TypeScript strict (`strict` + `typeCheck`)
-- Pinia (`@pinia/nuxt`) pour le panier et l'authentification
+- Pinia (`@pinia/nuxt`) pour le panier, l'authentification, le comparateur et l'historique
 - ESLint (`@nuxt/eslint`, `any` interdit), Prettier
 - Vitest + `@nuxt/test-utils`, couverture `@vitest/coverage-v8`
 - Déploiement Netlify depuis `main`, CI GitHub Actions sur chaque PR
@@ -55,11 +55,11 @@ La CI (`.github/workflows/ci.yml`) lance sur chaque PR : `npm ci`, `lint`, `form
 
 ```
 app/
-├── pages/         # Routes : /, /produits, /produits/[id], /panier, /connexion, /compte
+├── pages/         # Routes : /, /produits, /produits/[id], /comparer, /panier, /connexion, /compte
 ├── layouts/       # Layout commun (header, navigation, footer)
-├── components/    # Composants par domaine : catalog/, product/, cart/, auth/
-├── composables/   # Chargement des données (useAsyncData) : catalogue, produit, panier
-├── stores/        # Stores Pinia : cart (panier), auth (authentification)
+├── components/    # Composants par domaine : catalog/, product/, cart/, auth/, compare/
+├── composables/   # Chargement des données (useAsyncData) : catalogue, produit, panier, comparateur, historique
+├── stores/        # Stores Pinia : cart (panier), auth (authentification), compare, recentlyViewed
 ├── middleware/    # Middleware de route "auth" (protège /compte)
 ├── plugins/       # auth.server.ts : charge l'utilisateur pendant le rendu serveur
 ├── types/         # Types TypeScript (réponses DummyJSON, panier, catalogue…)
@@ -94,6 +94,11 @@ Workflow :
 4. La PR vers `develop` référence l'issue (`Closes #14`), remplit le template et passe la CI.
 5. Au moins **une review approuvée** d'un coéquipier, avec des commentaires argumentés.
 6. Merge avec **« Create a merge commit »** (équivalent `--no-ff`), puis suppression de la branche.
+
+**Exemple de hotfix, v0.1.1** : le bug de production #18 (« Retour au catalogue » perdait les filtres)
+a été corrigé sur `hotfix/retour-catalogue-filtres`, créée depuis `main` sans rien embarquer de
+`develop`. La branche a été mergée dans `main` (#19, tag `v0.1.1`), puis dans `develop` (#28) pour que
+le correctif soit aussi dans la version suivante.
 
 Labels utilisés : `feature`, `bug`, `bug-prod`, `a11y`, `test`.
 
@@ -182,6 +187,37 @@ seuils exacts…) sont testés dans `test/unit/promotions.spec.ts`. Couverture :
   requêtes reçoivent une 401 en même temps, un seul `POST /auth/refresh` part, puis toutes les
   requêtes sont rejouées. Démonstration sur `/compte` (session de test d'1 minute).
 - Déconnexion : suppression des cookies et de l'utilisateur, retour à l'accueil.
+
+### Comparateur (`/comparer`, store `app/stores/compare.ts`)
+
+- **L'URL est la source de vérité** : la page affiche `?ids=…`, jamais le cookie. Un lien partagé
+  donne la même comparaison à tout le monde, même sans JavaScript.
+- **Cookie `compare`** (identifiants uniquement) : la sélection du visiteur est connue dès le rendu
+  serveur.
+- **Normalisation** (`parseCompareIds`) : les identifiants invalides, les doublons et les produits
+  au-delà de 3 sont ignorés, puis l'URL est remplacée par sa version propre. Un produit inexistant
+  (404) est retiré de l'URL ; un produit en erreur réseau ne l'est pas.
+- **Conflit cookie / URL** : un bandeau propose « Remplacer ma sélection par celle-ci ». Ouvrir un
+  lien n'écrase jamais la sélection.
+- **Chargement parallèle** : DummyJSON n'a pas de route « plusieurs produits par id ». On fait un
+  appel par produit, chacun avec sa gestion d'erreur : un échec n'empêche pas d'afficher les autres.
+- **Accessibilité** : vrai `<table>` avec `<caption>` et `scope`, meilleure valeur indiquée par un
+  texte et pas seulement une couleur, messages `aria-live`. Après un retrait, le focus clavier passe au
+  bouton voisin (`focusIndexAfterRemoval`). Sur mobile, seul le tableau défile et sa première colonne
+  reste figée.
+
+### Vus récemment (store `app/stores/recentlyViewed.ts`)
+
+- **Cookie plutôt que `localStorage`** : il est envoyé au serveur, donc la liste est dans le HTML dès
+  le rendu serveur, sans flash. Il ne contient que 10 identifiants au maximum.
+- **Store Pinia** : la fiche, qui ajoute le produit, et la liste lisent la même valeur pendant une
+  même requête. Une fiche en 404 n'est jamais ajoutée.
+- **Cookie corrompu** : `parseRecentlyViewedCookie` ne lève jamais d'erreur, et le cookie est réécrit
+  avec la valeur nettoyée.
+- **Stratégie de chargement** : un appel par produit, en parallèle, limité aux champs d'une carte
+  (`select`), plutôt que tout le catalogue pour n'en garder que 10. Un produit en erreur est ignoré.
+- **Limite** : la liste est rechargée à chaque changement de fiche ; un cache par produit éviterait ces
+  appels.
 
 ## Déploiement
 
