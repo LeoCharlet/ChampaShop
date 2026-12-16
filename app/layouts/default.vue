@@ -11,6 +11,7 @@ const cart = useCartStore()
         <nav aria-label="Navigation principale">
           <ul class="nav">
             <li><NuxtLink to="/produits">Catalogue</NuxtLink></li>
+            <li><NuxtLink to="/comparer">Comparateur</NuxtLink></li>
             <li>
               <NuxtLink to="/panier" class="cart-link">
                 Panier
@@ -28,6 +29,7 @@ const cart = useCartStore()
     <main id="contenu" class="container main" tabindex="-1">
       <slot />
     </main>
+    <CompareBar />
     <footer class="footer">
       <div class="container">ChampaShop · boutique fictive · données DummyJSON</div>
     </footer>
