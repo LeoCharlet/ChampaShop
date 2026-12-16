@@ -8,11 +8,14 @@ useSeoMeta({
 </script>
 
 <template>
-  <section class="hero">
-    <h1>Bienvenue sur ChampaShop</h1>
-    <p>Beauté, maison, high-tech, épicerie : découvrez tout notre catalogue.</p>
-    <NuxtLink to="/produits" class="btn">Voir le catalogue</NuxtLink>
-  </section>
+  <div>
+    <section class="hero">
+      <h1>Bienvenue sur ChampaShop</h1>
+      <p>Beauté, maison, high-tech, épicerie : découvrez tout notre catalogue.</p>
+      <NuxtLink to="/produits" class="btn">Voir le catalogue</NuxtLink>
+    </section>
+    <RecentlyViewed />
+  </div>
 </template>
 
 <style scoped>
