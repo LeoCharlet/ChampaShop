@@ -10,9 +10,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Comparateur** (`/comparer?ids=…`) : jusqu'à 3 produits côte à côte, sélection persistée en
   cookie, lien partageable, meilleures valeurs signalées par un texte, option « Afficher uniquement
-  les différences ». Tableau accessible, utilisable au clavier et sur mobile.
+  les différences ». Tableau accessible, utilisable au clavier et sur mobile (#20).
 - **Produits vus récemment** : les 10 dernières fiches consultées, sur l'accueil et en bas de la
-  fiche produit, présentes dès le rendu serveur. Bouton « Effacer l'historique ».
+  fiche produit, présentes dès le rendu serveur. Bouton « Effacer l'historique » (#21).
 
 ### Corrigé
 
