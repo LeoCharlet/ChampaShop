@@ -10,9 +10,16 @@ const { data: products } = useRecentlyViewedProducts(ids)
 
 const clearMessage = ref('')
 
-function clearHistory(): void {
+/**
+ * Le bouton disparaît avec la liste : sans ça, le focus clavier retomberait sur
+ * <body>. On le place sur le contenu principal du layout (<main id="contenu">,
+ * déjà focusable grâce à tabindex="-1").
+ */
+async function clearHistory(): Promise<void> {
   history.clear()
   clearMessage.value = 'Historique effacé.'
+  await nextTick()
+  document.getElementById('contenu')?.focus()
 }
 </script>
 
