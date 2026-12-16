@@ -78,3 +78,21 @@ export function toRouteQuery(query: CatalogQuery): Record<string, string> {
   if (query.page > 1) result.page = String(query.page)
   return result
 }
+
+/** Chemin du catalogue */
+export const CATALOG_PATH = '/produits'
+
+/**
+ * Lien « Retour au catalogue » depuis une fiche produit.
+ *
+ * La carte produit transmet l'état du catalogue dans l'URL de la fiche
+ * (/produits/42?category=beauty&page=2). On le relit ici en le validant avec
+ * parseCatalogQuery : seuls des filtres connus et valides sont recopiés, et le
+ * chemin est fixe (pas de redirection vers une adresse choisie par l'URL).
+ */
+export function getCatalogReturnLink(raw: Record<string, unknown>): {
+  path: string
+  query: Record<string, string>
+} {
+  return { path: CATALOG_PATH, query: toRouteQuery(parseCatalogQuery(raw)) }
+}

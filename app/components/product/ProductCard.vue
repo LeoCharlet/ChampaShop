@@ -1,7 +1,16 @@
 <script setup lang="ts">
 import type { ProductSummary } from '~/types/dummyjson'
 
-const props = defineProps<{ product: ProductSummary }>()
+const props = defineProps<{
+  product: ProductSummary
+  /** État du catalogue (filtres, tri, page) transmis à la fiche pour le lien de retour */
+  catalogQuery?: Record<string, string>
+}>()
+
+const productLink = computed(() => ({
+  path: `/produits/${props.product.id}`,
+  query: props.catalogQuery ?? {},
+}))
 
 /** Badge "-X %" issu de discountPercentage (affichage uniquement, non appliqué au prix) */
 const discount = computed(() => Math.round(props.product.discountPercentage))
@@ -10,7 +19,7 @@ const rating = computed(() => props.product.rating.toFixed(1))
 
 <template>
   <article class="card">
-    <NuxtLink :to="`/produits/${product.id}`" class="card-link">
+    <NuxtLink :to="productLink" class="card-link">
       <div class="card-media">
         <img :src="product.thumbnail" alt="" width="300" height="300" loading="lazy" />
         <span v-if="discount > 0" class="badge">

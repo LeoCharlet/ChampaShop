@@ -4,6 +4,14 @@ Toutes les évolutions notables du projet sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [0.1.1] - Hotfix semaine 2
+
+### Corrigé
+
+- « ← Retour au catalogue » depuis une fiche produit restaure les filtres, la recherche, le tri et
+  la page d'origine au lieu de revenir au catalogue vierge (#18). La carte produit transmet l'état
+  du catalogue dans l'URL de la fiche, qui le valide avant de l'utiliser.
+
 ## [0.1.0] - Semaine 1
 
 ### Ajouté

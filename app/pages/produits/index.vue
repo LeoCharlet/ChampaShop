@@ -5,6 +5,8 @@ const { data: categories } = useCategories()
 
 const skeletonCount = PAGE_SIZE
 const totalPages = computed(() => getTotalPages(data.value?.total ?? 0))
+/** Transmis aux cartes : la fiche produit saura revenir à cette vue exacte */
+const routeQuery = computed(() => toRouteQuery(query.value))
 
 /** Message annoncé aux lecteurs d'écran à chaque nouveau résultat */
 const resultMessage = computed(() => {
@@ -57,7 +59,7 @@ useSeoMeta({
     <template v-else>
       <ul class="grid">
         <li v-for="product in data.products" :key="product.id">
-          <ProductCard :product="product" />
+          <ProductCard :product="product" :catalog-query="routeQuery" />
         </li>
       </ul>
       <CatalogPagination :query="query" :total-pages="totalPages" />
