@@ -1,10 +1,18 @@
-# Usage de l'IA — Léo
+# Usage de l'IA — Alexandra
 
-| Date  | Outil  | Ce que j'ai demandé                                                                   | Ce que j'ai gardé / modifié / rejeté, et pourquoi |
-| ----- | ------ | ------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 24/09 | Claude | Explication des scripts npm et configuration lint / typecheck / Prettier / couverture | _À compléter_                                     |
-| 24/09 | Claude | Workflow GitHub Actions `ci.yml`                                                      | _À compléter_                                     |
-| 01/10 | Claude | Choix Vercel / Netlify et configuration `netlify.toml`                                | _À compléter_                                     |
-| 01/10 | Claude | Fonctionnalité F1 Catalogue (URL source de vérité, debounce, filtre prix, tests)      | _À compléter_                                     |
-| 07/10 | Claude | Moteur de promotions F4 (`computeCart`, 8 scénarios + cas limites)                    | _À compléter_                                     |
-| 07/10 | Claude | Panier F3 (store Pinia, cookie, page `/panier`, limite de stock)                      | _À compléter_                                     |
+## Semaine 1 (F2 Fiche produit, F5 Authentification, docs de release)
+
+Peu d'usage de l'IA, non consigné à l'époque : aucune entrée détaillée n'est donc listée.
+
+## Semaine 2
+
+| Date  | Outil       | Ce que j'ai demandé                                                                    | Ce que j'ai gardé / modifié / rejeté, et pourquoi                                                                 |
+| ----- | ----------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 10/12 | Claude Code | Reprise du projet : état du dépôt et du code, plan d'action                            | Plan suivi. Pourquoi : _À compléter_                                                                              |
+| 14/12 | Claude Code | Review de #19 (hotfix) : explication du code, tests, rédaction                         | Review postée telle quelle (approbation). Pourquoi : _À compléter_                                                |
+| 14/12 | Claude Code | Review de #22 (F6) : explication du code, tests, rédaction                             | Review postée telle quelle (changements demandés : focus perdu et message annoncé faux). Pourquoi : _À compléter_ |
+| 14/12 | Claude Code | Review de #23 (F7) : explication du code, tests, rédaction                             | Review postée telle quelle (changement demandé : focus perdu). Pourquoi : _À compléter_                           |
+| 14/12 | Claude Code | Fins de ligne CRLF sous Windows : issue #24, `.gitattributes`, PR #25                  | Solution gardée telle quelle. Pourquoi : _À compléter_                                                            |
+| 16/12 | Claude Code | Réécriture de ce journal, qui était une copie de celui de Léo                          | Semaine 1 laissée sans détail, faute de trace. _À compléter_                                                      |
+| 16/12 | Claude Code | Revérification de #22, #23 et #28, rédaction des approbations et merges dans `develop` | _À compléter_                                                                                                     |
+| 16/12 | Claude Code | Docs de la release v0.2.0 : README et CHANGELOG                                        | _À compléter_                                                                                                     |
