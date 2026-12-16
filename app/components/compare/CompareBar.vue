@@ -4,7 +4,8 @@ import type { CompareProduct } from '~/types/compare'
 const compare = useCompareStore()
 const route = useRoute()
 
-const ids = computed(() => compare.ids)
+// Sur /comparer la barre est masquée : pas la peine de recharger les mêmes produits
+const ids = computed(() => (route.path === '/comparer' ? [] : compare.ids))
 const { data: results } = useCompareProducts(ids, 'compare-bar')
 
 /** Miniature et titre de chaque produit sélectionné (dans l'ordre de la sélection) */
@@ -23,6 +24,21 @@ const compareLink = computed(() => ({
 
 // Inutile d'afficher la barre sur la page du comparateur elle-même
 const visible = computed(() => compare.count > 0 && route.path !== '/comparer')
+
+// Focus clavier après un retrait : bouton « × » suivant, sinon le contenu principal
+/** Liste des miniatures : on y lit les boutons « × » dans l'ordre du DOM */
+const thumbList = ref<HTMLUListElement | null>(null)
+
+async function removeItem(index: number, id: number): Promise<void> {
+  const count = compare.count
+  compare.remove(id)
+  await nextTick()
+  const target = focusIndexAfterRemoval(count, index)
+  const buttons = thumbList.value?.querySelectorAll<HTMLButtonElement>('button.remove')
+  const button = target === null ? undefined : buttons?.[target]
+  if (button) button.focus()
+  else document.getElementById('contenu')?.focus()
+}
 </script>
 
 <template>
@@ -32,15 +48,15 @@ const visible = computed(() => compare.count > 0 && route.path !== '/comparer')
 
     <aside v-if="visible" class="compare-bar" aria-label="Comparateur">
       <div class="container bar-inner">
-        <ul class="thumbs">
-          <li v-for="item in items" :key="item.id" class="thumb">
+        <ul ref="thumbList" class="thumbs">
+          <li v-for="(item, index) in items" :key="item.id" class="thumb">
             <img v-if="item.thumbnail" :src="item.thumbnail" alt="" width="48" height="48" />
             <span class="thumb-title">{{ item.title }}</span>
             <button
               type="button"
               class="remove"
               :aria-label="`Retirer ${item.title} du comparateur`"
-              @click="compare.remove(item.id)"
+              @click="removeItem(index, item.id)"
             >
               ×
             </button>

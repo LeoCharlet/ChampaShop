@@ -50,11 +50,43 @@ function useThisSelection(): void {
   compare.replace(ids.value)
 }
 
+// Focus clavier après un retrait : jamais perdu sur <body>
+const heading = ref<HTMLHeadingElement | null>(null)
+/** Conteneur du tableau : on y lit les boutons « Retirer » dans l'ordre du DOM */
+const tableContainer = ref<HTMLElement | null>(null)
+
+/** Attend la fin du rechargement des produits (la clé useAsyncData change avec l'URL) */
+async function waitForProducts(): Promise<void> {
+  await nextTick()
+  if (status.value === 'pending') {
+    await new Promise<void>((resolve) => {
+      const stop = watch(status, (value) => {
+        if (value !== 'pending') {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+  await nextTick()
+}
+
 /** Retirer une colonne : on modifie l'URL, et le cookie seulement si c'est sa sélection */
 async function removeProduct(id: number): Promise<void> {
+  const removedIndex = products.value.findIndex((product) => product.id === id)
+  const columnCount = products.value.length
   const next = ids.value.filter((item) => item !== id)
-  if (isSameSelection(ids.value, compare.ids)) compare.replace(next)
+  const message = `Produit retiré de la comparaison (${next.length}/${COMPARE_MAX}).`
+  if (isSameSelection(ids.value, compare.ids)) compare.replace(next, message)
+  else compare.announce(message)
   await setUrlIds(next)
+
+  await waitForProducts()
+  const target = focusIndexAfterRemoval(columnCount, removedIndex)
+  const buttons = tableContainer.value?.querySelectorAll<HTMLButtonElement>('button.remove')
+  const button = target === null ? undefined : buttons?.[target]
+  if (button) button.focus()
+  else heading.value?.focus()
 }
 
 // Tableau
@@ -94,7 +126,7 @@ useSeoMeta({
 
 <template>
   <section class="compare-page">
-    <h1>Comparateur</h1>
+    <h1 ref="heading" tabindex="-1">Comparateur</h1>
 
     <div v-if="ids.length === 0" class="feedback">
       <p>Aucun produit à comparer.</p>
@@ -137,7 +169,7 @@ useSeoMeta({
         Le produit n° {{ id }} n'a pas pu être chargé. Les autres produits restent affichés.
       </p>
 
-      <div v-if="products.length > 0" class="table-scroll">
+      <div v-if="products.length > 0" ref="tableContainer" class="table-scroll">
         <table class="compare-table">
           <caption>
             Comparaison de
@@ -197,6 +229,10 @@ useSeoMeta({
 
 h1 {
   margin-top: 0;
+}
+
+h1:focus {
+  outline: none;
 }
 
 .feedback {

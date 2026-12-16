@@ -12,7 +12,8 @@ interface CompareStore {
   has: (id: number) => boolean
   toggle: (id: number) => boolean
   remove: (id: number) => void
-  replace: (ids: number[]) => void
+  replace: (ids: number[], message?: string) => void
+  announce: (message: string) => void
   clear: () => void
 }
 
@@ -77,9 +78,9 @@ export const useCompareStore = defineStore('compare', (): CompareStore => {
     announce(`Produit retiré du comparateur (${ids.value.length}/${COMPARE_MAX}).`)
   }
 
-  function replace(next: number[]): void {
+  function replace(next: number[], message = 'Votre sélection a été remplacée.'): void {
     save(parseCompareIds(next))
-    announce('Votre sélection a été remplacée.')
+    announce(message)
   }
 
   function clear(): void {
@@ -87,5 +88,5 @@ export const useCompareStore = defineStore('compare', (): CompareStore => {
     announce('Comparateur vidé.')
   }
 
-  return { ids, count, isFull, announcement, has, toggle, remove, replace, clear }
+  return { ids, count, isFull, announcement, has, toggle, remove, replace, clear, announce }
 })

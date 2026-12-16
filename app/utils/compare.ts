@@ -65,6 +65,18 @@ export function isSameSelection(a: number[], b: number[]): boolean {
   return a.length === b.length && a.every((id) => b.includes(id))
 }
 
+/**
+ * Après le retrait de l'élément `removedIndex` d'une liste de `length` boutons,
+ * indique quel bouton doit recevoir le focus : le suivant (qui prend sa place),
+ * ou le précédent si on a retiré le dernier. null si la liste est maintenant
+ * vide : le focus doit aller sur un élément stable (titre, contenu principal).
+ */
+export function focusIndexAfterRemoval(length: number, removedIndex: number): number | null {
+  const remaining = length - 1
+  if (remaining <= 0) return null
+  return Math.min(Math.max(removedIndex, 0), remaining - 1)
+}
+
 /** Valeur du paramètre `ids` de l'URL ; null si la sélection est vide */
 export function toCompareParam(ids: number[]): string | null {
   return ids.length > 0 ? ids.join(',') : null
@@ -73,6 +85,11 @@ export function toCompareParam(ids: number[]): string | null {
 // ---------- Tableau comparatif ----------
 
 const numberFormatter = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
+/** Note sur 5 avec une décimale, comme sur les cartes du catalogue */
+const ratingFormatter = new Intl.NumberFormat('fr-FR', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})
 
 const AVAILABILITY_LABELS: Record<string, string> = {
   'In Stock': 'En stock',
@@ -120,7 +137,7 @@ const ROWS: readonly RowDefinition[] = [
   {
     key: 'rating',
     label: 'Note',
-    text: (p) => `${numberFormatter.format(p.rating)} / 5`,
+    text: (p) => `${ratingFormatter.format(p.rating)} / 5`,
     best: { label: 'Meilleure note', value: (p) => p.rating, prefer: 'max' },
   },
   {

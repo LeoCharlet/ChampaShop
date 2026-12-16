@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildCompareRows,
   filterCompareRows,
+  focusIndexAfterRemoval,
   isSameSelection,
   parseCompareIds,
   toCompareParam,
@@ -171,6 +172,8 @@ describe('buildCompareRows', () => {
     expect(row([b], 'discount').cells[0]?.text).toBe('-12 %')
     expect(row([a], 'discount').cells[0]?.text).toBe('Aucune')
     expect(row([a], 'rating').cells[0]?.text).toBe('4,5 / 5')
+    expect(row([product({ rating: 4.36 })], 'rating').cells[0]?.text).toBe('4,4 / 5')
+    expect(row([product({ rating: 4 })], 'rating').cells[0]?.text).toBe('4,0 / 5')
     expect(row([c], 'availability').cells[0]?.text).toBe('Rupture de stock (0 en stock)')
     expect(row([product({ availabilityStatus: 'Low Stock' })], 'availability').cells[0]?.text).toBe(
       'Stock faible (10 en stock)',
@@ -199,5 +202,27 @@ describe('filterCompareRows', () => {
 
   it('ne garde que les lignes qui diffèrent', () => {
     expect(filterCompareRows(rows, true).map((item) => item.key)).toEqual(['price'])
+  })
+})
+
+describe('focusIndexAfterRemoval', () => {
+  it('donne le focus au bouton suivant, qui prend la place du bouton retiré', () => {
+    expect(focusIndexAfterRemoval(3, 0)).toBe(0)
+    expect(focusIndexAfterRemoval(3, 1)).toBe(1)
+  })
+
+  it('donne le focus au précédent si on a retiré le dernier', () => {
+    expect(focusIndexAfterRemoval(3, 2)).toBe(1)
+    expect(focusIndexAfterRemoval(2, 1)).toBe(0)
+  })
+
+  it('retourne null quand il ne reste plus de bouton', () => {
+    expect(focusIndexAfterRemoval(1, 0)).toBeNull()
+    expect(focusIndexAfterRemoval(0, 0)).toBeNull()
+  })
+
+  it('reste dans les bornes pour un index inattendu', () => {
+    expect(focusIndexAfterRemoval(3, -1)).toBe(0)
+    expect(focusIndexAfterRemoval(3, 9)).toBe(1)
   })
 })
