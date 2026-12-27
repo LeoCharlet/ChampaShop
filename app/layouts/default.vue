@@ -1,5 +1,12 @@
 <script setup lang="ts">
 const cart = useCartStore()
+const main = ref<HTMLElement | null>(null)
+
+function dismissMergeMessage(): void {
+  cart.dismissMergeMessage()
+  // Le bouton « Fermer » disparaît : sans cela, le focus clavier serait perdu
+  main.value?.focus()
+}
 </script>
 
 <template>
@@ -26,7 +33,21 @@ const cart = useCartStore()
         <AuthMenu />
       </div>
     </header>
-    <main id="contenu" class="container main" tabindex="-1">
+    <!-- Toujours présent, même vide : une zone aria-live créée avec son texte n'est pas annoncée -->
+    <div class="container">
+      <div class="merge-status" role="status">
+        <p v-if="cart.mergeMessage">{{ cart.mergeMessage }}</p>
+      </div>
+      <button
+        v-if="cart.mergeMessage"
+        type="button"
+        class="merge-close"
+        @click="dismissMergeMessage"
+      >
+        Fermer<span class="sr-only"> le message sur le panier</span>
+      </button>
+    </div>
+    <main id="contenu" ref="main" class="container main" tabindex="-1">
       <slot />
     </main>
     <CompareBar />
@@ -111,6 +132,25 @@ const cart = useCartStore()
   color: var(--color-primary-contrast);
   font-size: 0.85rem;
   text-align: center;
+}
+
+.merge-status p {
+  margin: 1rem 0 0.25rem;
+  padding: 0.75rem 1rem;
+  background: #fdf3e7;
+  border-radius: var(--radius);
+  color: #6b3a00;
+  font-weight: 600;
+}
+
+.merge-close {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .main {

@@ -7,6 +7,8 @@
   --color-primary: #6b1d38;
   --color-primary-contrast: #ffffff;
   --color-accent: #b8860b;
+  /* Contour de focus : au moins 3:1 sur tous les fonds clairs du site */
+  --color-focus: #8a6508;
   --color-danger: #a4161a;
   --radius: 10px;
   --shadow: 0 1px 3px rgb(0 0 0 / 0.08);
@@ -37,7 +39,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 

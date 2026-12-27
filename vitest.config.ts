@@ -9,7 +9,7 @@ export default defineConfig({
       include: ['app/utils/**/*.ts'],
       reporter: ['text', 'html'],
       thresholds: {
-        'app/utils/promotions.ts': { lines: 90, branches: 90 },
+        'app/utils/promotions.ts': { lines: 90, branches: 90, functions: 90 },
       },
     },
     projects: [

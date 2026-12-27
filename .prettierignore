@@ -1,3 +1,4 @@
+docs/lighthouse
 .nuxt
 .output
 .data
@@ -6,3 +7,5 @@ coverage
 dist
 package-lock.json
 .netlify
+test-results
+playwright-report
