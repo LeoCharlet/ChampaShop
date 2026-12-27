@@ -1,0 +1,362 @@
+[
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2024-01-01T08:00:00.000Z",
+    "reviewerName": "Camille Durand"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-06-12T09:13:00.000Z",
+    "reviewerName": "Nathan Richard"
+  },
+  {
+    "rating": 2,
+    "comment": "Ne tient pas dans le temps.",
+    "date": "2024-11-23T10:26:00.000Z",
+    "reviewerName": "Sarah Garcia"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2025-04-06T11:39:00.000Z",
+    "reviewerName": "Louis Petit"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2025-09-17T12:52:00.000Z",
+    "reviewerName": "Léa Laurent"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2024-02-28T13:05:00.000Z",
+    "reviewerName": "Hugo Martin"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2024-07-11T14:18:00.000Z",
+    "reviewerName": "Chloé Moreau"
+  },
+  {
+    "rating": 1,
+    "comment": "Je ne recommande pas.",
+    "date": "2024-12-22T15:31:00.000Z",
+    "reviewerName": "Tom Roux"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2025-05-05T16:44:00.000Z",
+    "reviewerName": "Manon Robert"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2025-10-16T17:57:00.000Z",
+    "reviewerName": "Jules Michel"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-03-27T18:10:00.000Z",
+    "reviewerName": "Inès Bernard"
+  },
+  {
+    "rating": 3,
+    "comment": "Moyen pour ce prix.",
+    "date": "2024-08-10T19:23:00.000Z",
+    "reviewerName": "Adam Simon"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2025-01-21T08:36:00.000Z",
+    "reviewerName": "Camille Durand"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2025-06-04T09:49:00.000Z",
+    "reviewerName": "Nathan Richard"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2025-11-15T10:02:00.000Z",
+    "reviewerName": "Sarah Garcia"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2024-04-26T11:15:00.000Z",
+    "reviewerName": "Louis Petit"
+  },
+  {
+    "rating": 3,
+    "comment": "Conforme mais fragile.",
+    "date": "2024-09-09T12:28:00.000Z",
+    "reviewerName": "Léa Laurent"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2025-02-20T13:41:00.000Z",
+    "reviewerName": "Hugo Martin"
+  },
+  {
+    "rating": 2,
+    "comment": "Déçu par la qualité.",
+    "date": "2025-07-03T14:54:00.000Z",
+    "reviewerName": "Chloé Moreau"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2025-12-14T15:07:00.000Z",
+    "reviewerName": "Tom Roux"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2024-05-25T16:20:00.000Z",
+    "reviewerName": "Manon Robert"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2024-10-08T17:33:00.000Z",
+    "reviewerName": "Jules Michel"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2025-03-19T18:46:00.000Z",
+    "reviewerName": "Inès Bernard"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2025-08-02T19:59:00.000Z",
+    "reviewerName": "Adam Simon"
+  },
+  {
+    "rating": 1,
+    "comment": "Produit arrivé abîmé.",
+    "date": "2024-01-13T08:12:00.000Z",
+    "reviewerName": "Camille Durand"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-06-24T09:25:00.000Z",
+    "reviewerName": "Nathan Richard"
+  },
+  {
+    "rating": 3,
+    "comment": "Moyen pour ce prix.",
+    "date": "2024-11-07T10:38:00.000Z",
+    "reviewerName": "Sarah Garcia"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2025-04-18T11:51:00.000Z",
+    "reviewerName": "Louis Petit"
+  },
+  {
+    "rating": 3,
+    "comment": "Conforme mais fragile.",
+    "date": "2025-09-01T12:04:00.000Z",
+    "reviewerName": "Léa Laurent"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2024-02-12T13:17:00.000Z",
+    "reviewerName": "Hugo Martin"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2024-07-23T14:30:00.000Z",
+    "reviewerName": "Chloé Moreau"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2024-12-06T15:43:00.000Z",
+    "reviewerName": "Tom Roux"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2025-05-17T16:56:00.000Z",
+    "reviewerName": "Manon Robert"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2025-10-28T17:09:00.000Z",
+    "reviewerName": "Jules Michel"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-03-11T18:22:00.000Z",
+    "reviewerName": "Inès Bernard"
+  },
+  {
+    "rating": 2,
+    "comment": "Ne tient pas dans le temps.",
+    "date": "2024-08-22T19:35:00.000Z",
+    "reviewerName": "Adam Simon"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2025-01-05T08:48:00.000Z",
+    "reviewerName": "Camille Durand"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2025-06-16T09:01:00.000Z",
+    "reviewerName": "Nathan Richard"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2025-11-27T10:14:00.000Z",
+    "reviewerName": "Sarah Garcia"
+  },
+  {
+    "rating": 2,
+    "comment": "Déçu par la qualité.",
+    "date": "2024-04-10T11:27:00.000Z",
+    "reviewerName": "Louis Petit"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-09-21T12:40:00.000Z",
+    "reviewerName": "Léa Laurent"
+  },
+  {
+    "rating": 1,
+    "comment": "Ne fonctionne pas.",
+    "date": "2025-02-04T13:53:00.000Z",
+    "reviewerName": "Hugo Martin"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2025-07-15T14:06:00.000Z",
+    "reviewerName": "Chloé Moreau"
+  },
+  {
+    "rating": 3,
+    "comment": "Conforme mais fragile.",
+    "date": "2025-12-26T15:19:00.000Z",
+    "reviewerName": "Tom Roux"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2024-05-09T16:32:00.000Z",
+    "reviewerName": "Manon Robert"
+  },
+  {
+    "rating": 3,
+    "comment": "Correct, sans plus.",
+    "date": "2024-10-20T17:45:00.000Z",
+    "reviewerName": "Jules Michel"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2025-03-03T18:58:00.000Z",
+    "reviewerName": "Inès Bernard"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2025-08-14T19:11:00.000Z",
+    "reviewerName": "Adam Simon"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2024-01-25T08:24:00.000Z",
+    "reviewerName": "Camille Durand"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2024-06-08T09:37:00.000Z",
+    "reviewerName": "Nathan Richard"
+  },
+  {
+    "rating": 3,
+    "comment": "Moyen pour ce prix.",
+    "date": "2024-11-19T10:50:00.000Z",
+    "reviewerName": "Sarah Garcia"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2025-04-02T11:03:00.000Z",
+    "reviewerName": "Louis Petit"
+  },
+  {
+    "rating": 2,
+    "comment": "Couleur différente de la photo.",
+    "date": "2025-09-13T12:16:00.000Z",
+    "reviewerName": "Léa Laurent"
+  },
+  {
+    "rating": 5,
+    "comment": "Très bonne qualité, livraison rapide.",
+    "date": "2024-02-24T13:29:00.000Z",
+    "reviewerName": "Hugo Martin"
+  },
+  {
+    "rating": 5,
+    "comment": "Excellent produit, je recommande.",
+    "date": "2024-07-07T14:42:00.000Z",
+    "reviewerName": "Chloé Moreau"
+  },
+  {
+    "rating": 5,
+    "comment": "Parfait, conforme à la description.",
+    "date": "2024-12-18T15:55:00.000Z",
+    "reviewerName": "Tom Roux"
+  },
+  {
+    "rating": 2,
+    "comment": "Ne tient pas dans le temps.",
+    "date": "2025-05-01T16:08:00.000Z",
+    "reviewerName": "Manon Robert"
+  },
+  {
+    "rating": 4,
+    "comment": "Bon produit, un peu cher.",
+    "date": "2025-10-12T17:21:00.000Z",
+    "reviewerName": "Jules Michel"
+  },
+  {
+    "rating": 4,
+    "comment": "Satisfait dans l’ensemble.",
+    "date": "2024-03-23T18:34:00.000Z",
+    "reviewerName": "Inès Bernard"
+  },
+  {
+    "rating": 4,
+    "comment": "Bonne qualité, emballage à revoir.",
+    "date": "2024-08-06T19:47:00.000Z",
+    "reviewerName": "Adam Simon"
+  }
+]

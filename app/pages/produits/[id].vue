@@ -44,6 +44,12 @@ function onAddToCart(): void {
   cartMessage.value = stockMessage ?? 'Produit ajouté au panier.'
 }
 
+// Démonstration (développement uniquement) : ?avis_demo=1 affiche le jeu de 60 avis
+const reviews = ref(item.value.reviews)
+if (import.meta.dev && route.query.avis_demo === '1') {
+  reviews.value = (await import('~~/tests/fixtures/reviews.json')).default
+}
+
 useSeoMeta({
   title: () => item.value.title,
   description: () => item.value.description,
@@ -70,7 +76,7 @@ useSeoMeta({
           <span class="sr-only">Note : </span>
           <span aria-hidden="true">★</span> {{ item.rating.toFixed(1) }}
           <span class="sr-only"> sur 5</span>
-          <span class="muted">({{ item.reviews.length }} avis)</span>
+          <span class="muted">({{ reviews.length }} avis)</span>
         </p>
 
         <p class="price">
@@ -111,22 +117,7 @@ useSeoMeta({
       </div>
     </div>
 
-    <section v-if="item.reviews.length > 0" class="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">Avis clients</h2>
-      <ul>
-        <li v-for="(review, index) in item.reviews" :key="index" class="review">
-          <p class="review-head">
-            <strong>{{ review.reviewerName }}</strong>
-            <span>
-              <span class="sr-only">Note : </span>
-              <span aria-hidden="true">★</span> {{ review.rating }}
-              <span class="sr-only"> sur 5</span>
-            </span>
-          </p>
-          <p>{{ review.comment }}</p>
-        </li>
-      </ul>
-    </section>
+    <ReviewSection :reviews="reviews" />
 
     <RecentlyViewed :exclude-id="item.id" />
   </article>
@@ -223,34 +214,5 @@ useSeoMeta({
 
 .details dd {
   margin: 0;
-}
-
-.reviews {
-  margin-top: 3rem;
-}
-
-.reviews ul {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.review {
-  padding: 1rem;
-  background: var(--color-surface, #fff);
-  border: 1px solid var(--color-border, #e3ddd2);
-  border-radius: var(--radius, 10px);
-}
-
-.review p {
-  margin: 0;
-}
-
-.review-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.4rem !important;
 }
 </style>

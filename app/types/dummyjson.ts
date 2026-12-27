@@ -1,11 +1,16 @@
 // Types des réponses de l'API DummyJSON (https://dummyjson.com/docs)
 // Écrits à partir des réponses réelles de l'API.
 
+/** Avis tel que l'application le manipule : sans l'adresse e-mail (RGPD) */
 export interface Review {
   rating: number
   comment: string
   date: string
   reviewerName: string
+}
+
+/** Avis tel que l'API le renvoie */
+export interface ApiReview extends Review {
   reviewerEmail: string
 }
 
@@ -46,6 +51,11 @@ export interface Product {
   meta: ProductMeta
   images: string[]
   thumbnail: string
+}
+
+/** Réponse brute de GET /products/:id, avant de retirer les adresses e-mail */
+export interface ApiProduct extends Omit<Product, 'reviews'> {
+  reviews: ApiReview[]
 }
 
 /** Version allégée d'un produit, suffisante pour une carte du catalogue */
