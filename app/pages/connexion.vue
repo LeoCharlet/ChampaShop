@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { FieldError } from '~/types/checkout'
+
 const auth = useAuthStore()
 const route = useRoute()
 
@@ -8,6 +10,16 @@ const password = ref('')
 const shortSession = ref(false)
 const errorMessage = ref<string | null>(null)
 const submitting = ref(false)
+const missingFields = ref<FieldError[]>([])
+
+// Étape 2 de la commande quand on vient de /commande
+const isCheckout = isCheckoutRedirect(safeRedirect(route.query.redirect))
+const heading = ref<HTMLElement | null>(null)
+useStepFocus(heading, isCheckout)
+
+function errorFor(fieldId: string): string | undefined {
+  return missingFields.value.find((error) => error.fieldId === fieldId)?.message
+}
 
 // Déjà connecté : inutile d'afficher le formulaire
 if (auth.isLoggedIn) {
@@ -15,6 +27,14 @@ if (auth.isLoggedIn) {
 }
 
 async function onSubmit(): Promise<void> {
+  missingFields.value = [
+    ...(username.value.trim()
+      ? []
+      : [{ fieldId: 'username', message: 'Saisissez votre identifiant.' }]),
+    ...(password.value ? [] : [{ fieldId: 'password', message: 'Saisissez votre mot de passe.' }]),
+  ]
+  if (missingFields.value.length > 0) return
+
   errorMessage.value = null
   submitting.value = true
   try {
@@ -32,7 +52,7 @@ async function onSubmit(): Promise<void> {
 }
 
 useSeoMeta({
-  title: 'Connexion',
+  title: isCheckout ? stepTitle('connexion') : 'Connexion',
   description: 'Connectez-vous à votre compte ChampaShop.',
   robots: 'noindex',
 })
@@ -40,34 +60,29 @@ useSeoMeta({
 
 <template>
   <section class="login">
-    <h1>Connexion</h1>
+    <CheckoutSteps v-if="isCheckout" current="connexion" />
+    <h1 ref="heading" tabindex="-1">Connexion</h1>
 
     <p v-if="route.query.redirect" class="notice">Connectez-vous pour accéder à cette page.</p>
 
     <form class="form" novalidate @submit.prevent="onSubmit">
-      <div class="field">
-        <label for="username">Identifiant</label>
-        <input
-          id="username"
-          v-model="username"
-          type="text"
-          name="username"
-          autocomplete="username"
-          required
-        />
-      </div>
+      <FormErrorSummary :errors="missingFields" />
 
-      <div class="field">
-        <label for="password">Mot de passe</label>
-        <input
-          id="password"
-          v-model="password"
-          type="password"
-          name="password"
-          autocomplete="current-password"
-          required
-        />
-      </div>
+      <FormField
+        id="username"
+        v-model="username"
+        label="Identifiant"
+        autocomplete="username"
+        :error="errorFor('username')"
+      />
+      <FormField
+        id="password"
+        v-model="password"
+        label="Mot de passe"
+        type="password"
+        autocomplete="current-password"
+        :error="errorFor('password')"
+      />
 
       <label class="checkbox">
         <input v-model="shortSession" type="checkbox" />
@@ -104,22 +119,6 @@ useSeoMeta({
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-}
-
-.field {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.field label {
-  font-weight: 600;
-}
-
-.field input {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #b9b0a2;
-  border-radius: var(--radius);
-  font: inherit;
 }
 
 .checkbox {

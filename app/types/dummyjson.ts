@@ -79,6 +79,17 @@ export interface User {
   image: string
 }
 
+/** Champs de GET /auth/me utilisés pour pré-remplir la commande */
+export interface UserProfile extends User {
+  phone?: string
+  address?: { address: string; city: string; postalCode: string }
+}
+
+/** Réponse de POST /carts/add, limitée au champ utilisé */
+export interface AddCartResponse {
+  id: number
+}
+
 export interface AuthTokens {
   accessToken: string
   refreshToken: string
