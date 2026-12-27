@@ -165,6 +165,11 @@ function onInput(event: Event): void {
     height: 72px;
   }
 
+  /* Largeur complète : dans la colonne de l'image, le bouton + passait sous le prix */
+  .line-quantity {
+    grid-column: 1 / -1;
+  }
+
   .line-total {
     text-align: left;
   }
