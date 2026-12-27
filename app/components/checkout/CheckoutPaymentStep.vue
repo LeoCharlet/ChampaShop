@@ -70,7 +70,14 @@ async function onSubmit(): Promise<void> {
         </address>
       </section>
 
-      <fieldset :aria-describedby="fieldErrors.length > 0 ? 'payment-error' : undefined">
+      <!-- « Obligatoire » est porté par le groupe : avec required sur chaque bouton radio,
+           ils seraient annoncés invalides dès l'arrivée sur l'étape -->
+      <fieldset
+        role="radiogroup"
+        aria-required="true"
+        :aria-invalid="fieldErrors.length > 0"
+        :aria-describedby="fieldErrors.length > 0 ? 'payment-error' : undefined"
+      >
         <legend>Mode de paiement <span class="muted">(obligatoire)</span></legend>
         <p class="muted">Paiement fictif : aucun numéro ne vous sera demandé.</p>
         <label v-for="method in methods" :key="method" class="choice">
@@ -80,7 +87,6 @@ async function onSubmit(): Promise<void> {
             type="radio"
             name="payment"
             :value="method"
-            required
           />
           {{ PAYMENT_LABELS[method] }}
         </label>

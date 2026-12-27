@@ -33,7 +33,17 @@ Contrôles automatisés dans un vrai navigateur (touches envoyées par un script
 
 ## Lecteur d'écran
 
-_À faire : test rapide avec NVDA (navigateur, date, ce qui a été entendu, problèmes trouvés)._
+**Le test manuel avec NVDA ou VoiceOver demandé par le sujet n'a pas été réalisé.** On ne sait donc
+pas comment la commande est réellement restituée à l'oreille.
+
+À la place, un script a relevé pendant une commande ce que le navigateur (Edge) transmet aux lecteurs
+d'écran :
+
+- chaque champ a un nom, est indiqué comme obligatoire, et son message d'erreur lui est rattaché ;
+- l'ajout au panier, la fusion du panier et le titre de chaque étape passent par une zone annoncée ;
+- après un envoi invalide, le focus est sur « 1 erreur à corriger ».
+
+Ce contrôle vérifie les informations fournies, pas leur lecture : il ne remplace pas un vrai test.
 
 ## Problèmes trouvés et corrigés
 
@@ -46,3 +56,4 @@ _À faire : test rapide avec NVDA (navigateur, date, ce qui a été entendu, pro
 | Étape refusée : la page aurait changé seule pendant la saisie des coordonnées           | L'URL est toujours remise en accord avec l'étape affichée |
 | Validation très rapide du paiement : erreur affichée à tort                             | L'envoi attend le chargement des prix                     |
 | Focus perdu après un retrait du comparateur ou l'effacement de l'historique (semaine 2) | Le focus est replacé et l'action est annoncée             |
+| Modes de paiement signalés comme invalides dès l'arrivée sur l'étape                    | L'état invalide n'apparaît qu'après un envoi sans choix   |
