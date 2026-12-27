@@ -124,3 +124,57 @@ export function toCartLines(items: CartItem[], products: CartProduct[]): CartLin
     ]
   })
 }
+
+/** Stock d'un produit ; inconnu = pas de plafond (on ne perd pas un article faute d'info) */
+function stockOf(stockById: Record<number, number>, productId: number): number {
+  return stockById[productId] ?? Number.POSITIVE_INFINITY
+}
+
+/**
+ * Fusionne le panier de l'invité avec celui de son compte, à la connexion.
+ * - produit des deux côtés : la plus GRANDE des deux quantités (pas la somme, sinon
+ *   se déconnecter puis se reconnecter doublerait le panier) ;
+ * - produit d'un seul côté : conservé ;
+ * - toujours plafonné au stock ; un produit épuisé est retiré.
+ * Les articles de l'invité restent en premier. Les tableaux reçus ne sont pas modifiés.
+ */
+export function mergeCarts(
+  guest: CartItem[],
+  account: CartItem[],
+  stockById: Record<number, number>,
+): CartItem[] {
+  const quantities = new Map<number, number>()
+  for (const { productId, quantity } of [...guest, ...account]) {
+    quantities.set(productId, Math.max(quantities.get(productId) ?? 0, quantity))
+  }
+  return [...quantities]
+    .map(([productId, quantity]) => ({
+      productId,
+      quantity: Math.min(quantity, stockOf(stockById, productId)),
+    }))
+    .filter((item) => item.quantity > 0)
+}
+
+/** Message annoncé après la fusion, null si le panier de l'invité n'a pas changé */
+export function describeMerge(
+  guest: CartItem[],
+  account: CartItem[],
+  merged: CartItem[],
+): string | null {
+  const quantityIn = (items: CartItem[], productId: number): number =>
+    items.find((item) => item.productId === productId)?.quantity ?? 0
+
+  const added = merged.reduce(
+    (total, item) => total + Math.max(0, item.quantity - quantityIn(guest, item.productId)),
+    0,
+  )
+  const limited = [...guest, ...account].some(
+    (item) => item.quantity > quantityIn(merged, item.productId),
+  )
+
+  const messages: string[] = []
+  if (added === 1) messages.push('1 article de votre compte a été ajouté à votre panier.')
+  if (added > 1) messages.push(`${added} articles de votre compte ont été ajoutés à votre panier.`)
+  if (limited) messages.push('Certaines quantités ont été limitées au stock disponible.')
+  return messages.length > 0 ? messages.join(' ') : null
+}

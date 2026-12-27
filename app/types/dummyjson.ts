@@ -86,3 +86,8 @@ export interface AuthTokens {
 
 /** Réponse de POST /auth/login */
 export type LoginResponse = User & AuthTokens
+
+/** Réponse de GET /carts/user/:id, limitée aux champs utilisés (ni stock ni catégorie) */
+export interface UserCartsResponse {
+  carts: { products: { id: number; quantity: number }[] }[]
+}
