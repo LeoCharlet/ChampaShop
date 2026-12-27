@@ -140,7 +140,7 @@ function onSubmit(): void {
   flex: 1;
   min-width: 0;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #b9b0a2;
+  border: 1px solid #8a8174;
   border-radius: var(--radius);
   font: inherit;
 }

@@ -24,6 +24,8 @@ const describedBy = computed(
   <div class="field">
     <label :for="id">{{ label }} <span class="required">(obligatoire)</span></label>
     <p v-if="hint" :id="`${id}-hint`" class="hint">{{ hint }}</p>
+    <!-- aria-invalid toujours écrit : sinon « required » fait annoncer un champ vide
+         comme invalide avant même l'envoi du formulaire -->
     <input
       :id="id"
       v-model="model"
@@ -32,7 +34,7 @@ const describedBy = computed(
       :inputmode="inputmode"
       :autocomplete="autocomplete"
       required
-      :aria-invalid="error ? true : undefined"
+      :aria-invalid="Boolean(error)"
       :aria-describedby="describedBy"
     />
     <p v-if="error" :id="`${id}-error`" class="error">{{ error }}</p>

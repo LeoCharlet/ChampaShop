@@ -119,7 +119,7 @@ function onInput(event: Event): void {
   width: 3.5rem;
   padding: 0.4rem;
   text-align: center;
-  border: 1px solid #b9b0a2;
+  border: 1px solid #8a8174;
   border-radius: 8px;
   font: inherit;
 }
