@@ -1,14 +1,17 @@
 # Usage de l'IA — Léo
 
-| Date  | Outil  | Ce que j'ai demandé                                                                      | Ce que j'ai gardé / modifié / rejeté, et pourquoi |
-| ----- | ------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| 24/09 | Claude | Explication des scripts npm et configuration lint / typecheck / Prettier / couverture    | _À compléter_                                     |
-| 24/09 | Claude | Workflow GitHub Actions `ci.yml`                                                         | _À compléter_                                     |
-| 01/10 | Claude | Choix Vercel / Netlify et configuration `netlify.toml`                                   | _À compléter_                                     |
-| 01/10 | Claude | Fonctionnalité F1 Catalogue (URL source de vérité, debounce, filtre prix, tests)         | _À compléter_                                     |
-| 07/10 | Claude | Moteur de promotions F4 (`computeCart`, 8 scénarios + cas limites)                       | _À compléter_                                     |
-| 07/10 | Claude | Panier F3 (store Pinia, cookie, page `/panier`, limite de stock)                         | _À compléter_                                     |
-| 09/12 | Claude | Reprise du projet : état du dépôt, des PR, de la CI et plan d'action                     | _À compléter_                                     |
-| 09/12 | Claude | Hotfix #18 « Retour au catalogue » (cause, correctif par l'URL, tests de non-régression) | _À compléter_                                     |
-| 09/12 | Claude | F6 Comparateur (`utils/compare.ts`, cookie, page `/comparer`, tableau accessible)        | _À compléter_                                     |
-| 09/12 | Claude | F7 Vus récemment (`utils/recently-viewed.ts`, cookie SSR, stratégie de chargement)       | _À compléter_                                     |
+La dernière colonne n'avait pas été remplie au moment des choix. Elle a été complétée le 27/12 par Claude Code,
+à la demande d'Alexandra, à partir des PR et du README. Elle ne contient pas les raisons personnelles de Léo.
+
+| Date  | Outil  | Ce que j'ai demandé                                                                      | Ce que j'ai gardé / modifié / rejeté, et pourquoi                                                                                                                                       |
+| ----- | ------ | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 24/09 | Claude | Explication des scripts npm et configuration lint / typecheck / Prettier / couverture    | Livré dans #1 : lint, typecheck, Prettier et couverture                                                                                                                                 |
+| 24/09 | Claude | Workflow GitHub Actions `ci.yml`                                                         | Livré dans #3 : la CI vérifie chaque PR                                                                                                                                                 |
+| 01/10 | Claude | Choix Vercel / Netlify et configuration `netlify.toml`                                   | Netlify retenu, configuration livrée dans #5                                                                                                                                            |
+| 01/10 | Claude | Fonctionnalité F1 Catalogue (URL source de vérité, debounce, filtre prix, tests)         | Livré dans #6. Justification dans le README : l'URL permet de recharger et de partager la même vue ; le filtre par prix est fait dans l'application, car DummyJSON ne sait pas le faire |
+| 07/10 | Claude | Moteur de promotions F4 (`computeCart`, 8 scénarios + cas limites)                       | Livré dans #12. Justification dans le README : montants en centimes entiers pour éviter les erreurs d'arrondi. Les 8 scénarios du sujet sont testés                                     |
+| 07/10 | Claude | Panier F3 (store Pinia, cookie, page `/panier`, limite de stock)                         | Livré dans #13. Justification dans le README : le cookie rend le panier disponible dès le rendu serveur ; seuls les identifiants et les quantités y sont stockés                        |
+| 09/12 | Claude | Reprise du projet : état du dépôt, des PR, de la CI et plan d'action                     | Suivie, le jour même, du hotfix (#19), de F6 (#22) et de F7 (#23)                                                                                                                       |
+| 09/12 | Claude | Hotfix #18 « Retour au catalogue » (cause, correctif par l'URL, tests de non-régression) | Livré dans #19. `router.back()` écarté : l'URL fonctionne aussi sans JavaScript, dans un nouvel onglet et avec un lien partagé                                                          |
+| 09/12 | Claude | F6 Comparateur (`utils/compare.ts`, cookie, page `/comparer`, tableau accessible)        | Livré dans #22, modifié après la review d'Alexandra : focus clavier et message annoncé après un retrait                                                                                 |
+| 09/12 | Claude | F7 Vus récemment (`utils/recently-viewed.ts`, cookie SSR, stratégie de chargement)       | Livré dans #23, modifié après la review d'Alexandra : focus clavier. `localStorage` écarté, car le serveur ne peut pas le lire                                                          |
