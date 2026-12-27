@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { CartItem, CartProduct } from '../../app/types/cart'
 import {
   addToCart,
+  describeMerge,
+  mergeCarts,
   cartCount,
   parseCartCookie,
   removeFromCart,
@@ -145,5 +147,76 @@ describe('toCartLines', () => {
     expect(toCartLines(items, products)).toEqual([
       { productId: 1, category: 'beauty', unitPriceCents: 999, quantity: 2 },
     ])
+  })
+})
+
+describe('mergeCarts', () => {
+  const guest = [
+    { productId: 1, quantity: 2 },
+    { productId: 2, quantity: 1 },
+  ]
+  const account = [
+    { productId: 1, quantity: 3 },
+    { productId: 3, quantity: 1 },
+  ]
+  const stock = { 1: 10, 2: 10, 3: 10 }
+
+  it('garde la plus grande quantité et les produits présents d’un seul côté', () => {
+    expect(mergeCarts(guest, account, stock)).toEqual([
+      { productId: 1, quantity: 3 },
+      { productId: 2, quantity: 1 },
+      { productId: 3, quantity: 1 },
+    ])
+  })
+
+  it('plafonne au stock et retire un produit épuisé', () => {
+    expect(mergeCarts(guest, account, { 1: 2, 2: 10, 3: 0 })).toEqual(guest)
+  })
+
+  it('ne plafonne pas quand le stock est inconnu', () => {
+    expect(mergeCarts(guest, [], {})).toEqual(guest)
+  })
+
+  it('accepte un panier vide de chaque côté', () => {
+    expect(mergeCarts([], account, stock)).toEqual(account)
+    expect(mergeCarts([], [], stock)).toEqual([])
+  })
+
+  it('ne change rien si on refait la même fusion', () => {
+    const once = mergeCarts(guest, account, stock)
+    expect(mergeCarts(once, account, stock)).toEqual(once)
+  })
+
+  it('ne modifie pas les paniers reçus', () => {
+    const before = structuredClone({ guest, account })
+    mergeCarts(guest, account, { 1: 1 })
+    expect({ guest, account }).toEqual(before)
+  })
+})
+
+describe('describeMerge', () => {
+  const one = [{ productId: 1, quantity: 1 }]
+
+  it('compte les articles ajoutés', () => {
+    expect(describeMerge([], one, one)).toBe(
+      '1 article de votre compte a été ajouté à votre panier.',
+    )
+    const account = [
+      { productId: 1, quantity: 2 },
+      { productId: 2, quantity: 1 },
+    ]
+    expect(describeMerge(one, account, account)).toBe(
+      '2 articles de votre compte ont été ajoutés à votre panier.',
+    )
+  })
+
+  it('signale une quantité limitée par le stock', () => {
+    expect(describeMerge([{ productId: 1, quantity: 5 }], [], one)).toBe(
+      'Certaines quantités ont été limitées au stock disponible.',
+    )
+  })
+
+  it('ne dit rien si le panier n’a pas changé', () => {
+    expect(describeMerge(one, one, one)).toBeNull()
   })
 })

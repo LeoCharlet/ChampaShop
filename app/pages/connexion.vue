@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const auth = useAuthStore()
+const cart = useCartStore()
 const route = useRoute()
 
 const username = ref('')
@@ -19,6 +20,8 @@ async function onSubmit(): Promise<void> {
   submitting.value = true
   try {
     await auth.login(username.value.trim(), password.value, shortSession.value ? 1 : undefined)
+    // N'échoue jamais : un problème de panier ne doit pas empêcher la connexion
+    if (auth.user) await cart.mergeAccountCart(auth.user.id)
     await navigateTo(safeRedirect(route.query.redirect))
   } catch (error) {
     const status = (error as { statusCode?: number }).statusCode
