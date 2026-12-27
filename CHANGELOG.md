@@ -4,6 +4,13 @@ Toutes les évolutions notables du projet sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.0.1] - Hotfix semaine 3
+
+### Corrigé
+
+- Valider le formulaire de connexion ou de coordonnées avant la fin du chargement ne place plus la
+  saisie, dont le mot de passe, dans l'URL (#47).
+
 ## [1.0.0] - Semaine 3
 
 ### Ajouté
