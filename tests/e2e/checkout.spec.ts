@@ -36,11 +36,11 @@ async function mockApi(page: Page, path: string, status: number, json: unknown):
   )
 }
 
-/** Attend que Vue ait pris la main sur le HTML du serveur : avant, un clic serait perdu */
+/** Attend la fin de l'hydratation : avant, un clic serait perdu */
 async function waitForHydration(page: Page): Promise<void> {
   await page.waitForFunction(() => {
-    const root = document.querySelector('#__nuxt')
-    return root !== null && '__vue_app__' in root
+    const { useNuxtApp } = window as { useNuxtApp?: () => { isHydrating?: boolean } }
+    return useNuxtApp?.().isHydrating === false
   })
 }
 
@@ -210,4 +210,22 @@ test('un échec d’envoi est annoncé et ne vide pas le panier', async ({ page 
   await page.getByRole('button', { name: 'Confirmer la commande' }).click()
   await expect(page.getByText('La commande n’a pas pu être envoyée.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Panier (1 article)' })).toBeVisible()
+})
+
+test('valider avant la fin du chargement ne met pas le mot de passe dans l’URL', async ({
+  page,
+}) => {
+  // Sans script, la page reste dans l'état d'une connexion lente
+  await page.route('**/*.js', (route) => route.abort())
+  await page.goto('/connexion?redirect=/commande')
+  await page.getByLabel('Identifiant').fill('valeur-fictive')
+  await page.getByLabel('Mot de passe').fill('valeur-fictive')
+  await expect(page.getByRole('button', { name: 'Se connecter' })).toBeDisabled()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL('/connexion?redirect=/commande')
+
+  // Même si un envoi natif partait, rien ne serait écrit dans l'URL
+  await page.locator('form').evaluate((form: HTMLFormElement) => form.submit())
+  await page.waitForLoadState()
+  expect(page.url()).not.toContain('valeur-fictive')
 })

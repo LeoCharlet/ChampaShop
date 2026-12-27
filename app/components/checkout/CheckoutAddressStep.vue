@@ -5,6 +5,7 @@ import type { ShippingErrors } from '~/utils/checkout'
 const emit = defineEmits<{ done: [] }>()
 
 const checkout = useCheckoutStore()
+const isReady = useIsReady()
 const errors = ref<ShippingErrors>({})
 const summary = ref<FieldError[]>([])
 
@@ -26,7 +27,8 @@ function onSubmit(): void {
 
 <template>
   <!-- novalidate : nos messages en français remplacent les bulles du navigateur -->
-  <form class="form" novalidate @submit.prevent="onSubmit">
+  <!-- post : sans JavaScript, un formulaire « get » écrirait la saisie dans l'URL -->
+  <form class="form" method="post" novalidate @submit.prevent="onSubmit">
     <FormErrorSummary :errors="summary" />
 
     <FormField
@@ -71,7 +73,7 @@ function onSubmit(): void {
 
     <div class="buttons">
       <NuxtLink to="/commande" class="btn btn--ghost">Retour</NuxtLink>
-      <button type="submit" class="btn">Continuer vers la livraison</button>
+      <button type="submit" class="btn" :disabled="!isReady">Continuer vers la livraison</button>
     </div>
   </form>
 </template>
