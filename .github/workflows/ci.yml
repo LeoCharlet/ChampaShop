@@ -44,3 +44,19 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Sur le build de production ci-dessus (voir webServer dans playwright.config.ts)
+      - name: Installer le navigateur de test
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests Playwright
+        run: npm run test:playwright
+
+      - name: Conserver le rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore
+          retention-days: 7

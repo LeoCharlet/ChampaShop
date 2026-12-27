@@ -6,3 +6,5 @@ coverage
 dist
 package-lock.json
 .netlify
+test-results
+playwright-report
