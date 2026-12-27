@@ -4,6 +4,12 @@ Toutes les évolutions notables du projet sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.0.2] - Semaine 3
+
+### Documentation
+
+- Journaux IA d'Alexandra et de Léo complétés (#50, #52). Aucun changement sur le site.
+
 ## [1.0.1] - Hotfix semaine 3
 
 ### Corrigé
