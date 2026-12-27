@@ -67,7 +67,7 @@ const rating = computed(() => props.product.rating.toFixed(1))
 }
 
 .card:has(.card-link:focus-visible) {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 

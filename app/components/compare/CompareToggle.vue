@@ -45,7 +45,7 @@ const pressed = computed(() => compare.has(props.productId))
 }
 
 .compare-toggle:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
