@@ -3,21 +3,24 @@
 Boutique en ligne fictive réalisée en **Nuxt 4 / Vue 3 / TypeScript** dans le cadre du projet fil rouge.
 Les données (produits, utilisateurs, authentification) viennent de l'API [DummyJSON](https://dummyjson.com).
 
-**Site en ligne :** https://champashop-nguyencharlet.netlify.app/ <!-- à remplacer par l'URL Netlify de production -->
+**Site en ligne :** https://champashop-nguyencharlet.netlify.app/
+
+**Accessibilité :** [compte rendu](docs/accessibilite.md) et [rapports Lighthouse](docs/lighthouse/) (score de 100)
 
 ## Équipe et répartition des rôles
 
-| Membre    | Fonctionnalités                                                                    | Autres responsabilités                                                                                 |
-| --------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Léo       | F1 Catalogue, F3 Panier, F4 Moteur de promotions, F6 Comparateur, F7 Vus récemment | Outillage (lint, typecheck, tests), CI GitHub Actions, déploiement Netlify, hotfix v0.1.1              |
-| Alexandra | F2 Fiche produit, F5 Authentification                                              | README, template de PR, CHANGELOG, préparation des releases, reviews de la semaine 2, fins de ligne LF |
+| Membre    | Fonctionnalités                                                                    | Autres responsabilités                                                                                                                  |
+| --------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Léo       | F1 Catalogue, F3 Panier, F4 Moteur de promotions, F6 Comparateur, F7 Vus récemment | Outillage (lint, typecheck, tests), CI GitHub Actions, déploiement Netlify, hotfix v0.1.1, reviews de la semaine 3                      |
+| Alexandra | F2 Fiche produit, F5 Authentification, F8 Avis, F9 Commande et fusion du panier    | README, template de PR, CHANGELOG, préparation des releases, reviews de la semaine 2, fins de ligne LF, accessibilité, tests Playwright |
 
 ## Stack
 
 - Nuxt 4 (rendu côté serveur), Vue 3 `<script setup>`, TypeScript strict (`strict` + `typeCheck`)
 - Pinia (`@pinia/nuxt`) pour le panier, l'authentification, le comparateur et l'historique
 - ESLint (`@nuxt/eslint`, `any` interdit), Prettier
-- Vitest + `@nuxt/test-utils`, couverture `@vitest/coverage-v8`
+- Zod pour valider les coordonnées de livraison
+- Vitest + `@nuxt/test-utils`, couverture `@vitest/coverage-v8`, Playwright pour les parcours complets
 - Déploiement Netlify depuis `main`, CI GitHub Actions sur chaque PR
 
 ## Installation
@@ -36,31 +39,35 @@ Compte de démonstration pour la connexion : `emilys` / `emilyspass`.
 
 ## Scripts
 
-| Commande                          | Rôle                                                                                     |
-| --------------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm run dev`                     | Serveur de développement (rechargement à chaud)                                          |
-| `npm run build`                   | Build de production (utilisé par Netlify)                                                |
-| `npm run preview`                 | Lance localement le build de production                                                  |
-| `npm run lint` / `lint:fix`       | ESLint (vérifie / corrige)                                                               |
-| `npm run format` / `format:check` | Prettier (formate / vérifie)                                                             |
-| `npm run typecheck`               | Vérification TypeScript (`nuxt typecheck`)                                               |
-| `npm test`                        | Tous les tests Vitest (unitaires, Nuxt, e2e)                                             |
-| `npm run test:unit`               | Tests unitaires uniquement (rapide)                                                      |
-| `npm run test:coverage`           | Tests + couverture ; échoue sous 90 % (lignes et branches) sur `app/utils/promotions.ts` |
+| Commande                          | Rôle                                                                                                |
+| --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Serveur de développement (rechargement à chaud)                                                     |
+| `npm run build`                   | Build de production (utilisé par Netlify)                                                           |
+| `npm run preview`                 | Lance localement le build de production                                                             |
+| `npm run lint` / `lint:fix`       | ESLint (vérifie / corrige)                                                                          |
+| `npm run format` / `format:check` | Prettier (formate / vérifie)                                                                        |
+| `npm run typecheck`               | Vérification TypeScript (`nuxt typecheck`)                                                          |
+| `npm test`                        | Tous les tests Vitest (unitaires, Nuxt, e2e)                                                        |
+| `npm run test:unit`               | Tests unitaires uniquement (rapide)                                                                 |
+| `npm run test:coverage`           | Tests + couverture ; échoue sous 90 % (lignes, branches et fonctions) sur `app/utils/promotions.ts` |
+| `npm run test:playwright`         | Parcours de commande dans un navigateur, sur le build de production (voir ci-dessous)               |
+
+Playwright a besoin d'un build et d'un navigateur : `npm run build`, puis
+`npx playwright install chromium` la première fois.
 
 La CI (`.github/workflows/ci.yml`) lance sur chaque PR : `npm ci`, `lint`, `format:check`,
-`typecheck`, `test:coverage` et `build`.
+`typecheck`, `test:coverage`, `build` et les tests Playwright.
 
 ## Organisation du code
 
 ```
 app/
-├── pages/         # Routes : /, /produits, /produits/[id], /comparer, /panier, /connexion, /compte
+├── pages/         # Routes : /, /produits, /produits/[id], /comparer, /panier, /commande, /connexion, /compte
 ├── layouts/       # Layout commun (header, navigation, footer)
-├── components/    # Composants par domaine : catalog/, product/, cart/, auth/, compare/
+├── components/    # Composants par domaine : catalog/, product/, review/, cart/, checkout/, form/, auth/, compare/
 ├── composables/   # Chargement des données (useAsyncData) : catalogue, produit, panier, comparateur, historique
-├── stores/        # Stores Pinia : cart (panier), auth (authentification), compare, recentlyViewed
-├── middleware/    # Middleware de route "auth" (protège /compte)
+├── stores/        # Stores Pinia : cart (panier), auth (authentification), checkout (commande), compare, recentlyViewed
+├── middleware/    # Middleware de route "auth" (protège /compte et /commande)
 ├── plugins/       # auth.server.ts : charge l'utilisateur pendant le rendu serveur
 ├── types/         # Types TypeScript (réponses DummyJSON, panier, catalogue…)
 └── utils/         # Logique métier en fonctions pures, testées (prix, promotions, panier…)
@@ -68,6 +75,10 @@ test/
 ├── unit/          # Tests Vitest des fonctions de utils/
 ├── nuxt/          # Tests de composants
 └── e2e/           # Test de bout en bout (rendu de la page d'accueil)
+tests/
+├── fixtures/      # Jeu de 60 avis
+└── e2e/           # Parcours de commande avec Playwright
+docs/              # Accessibilité, rapports Lighthouse, journaux IA
 ```
 
 Principe : la logique métier (promotions, panier, filtres, stock…) est écrite en **fonctions
@@ -218,6 +229,42 @@ seuils exacts…) sont testés dans `test/unit/promotions.spec.ts`. Couverture :
   (`select`), plutôt que tout le catalogue pour n'en garder que 10. Un produit en erreur est ignoré.
 - **Limite** : la liste est rechargée à chaque changement de fiche ; un cache par produit éviterait ces
   appels.
+
+### Avis clients (fiche produit, `app/utils/reviews.ts`)
+
+- **E-mails retirés** : l'API renvoie l'adresse des auteurs. Nuxt recopie dans le HTML tout ce que renvoie
+  `useAsyncData`, même sans l'afficher. `withoutReviewerEmails` les retire donc dès la réception.
+- **Tri et filtre dans l'URL** (`avis_tri`, `avis_notes`), calculés sur les avis déjà chargés : aucun appel
+  réseau, pas de remontée de page.
+- **Pourcentages à 100 %** : arrondis à l'entier inférieur, puis les points manquants vont aux plus grands
+  restes. Trois notes à égalité donnent 34 + 33 + 33, et non 99.
+- **Histogramme** : SVG fait main, avec de vrais boutons superposés aux barres pour le clavier.
+- **Démonstration** : en développement, `/produits/1?avis_demo=1` affiche 60 avis.
+
+### Fusion du panier (`mergeCarts` dans `app/utils/cart.ts`)
+
+- **La plus grande des deux quantités**, plafonnée au stock. Avec une somme, chaque reconnexion gonflerait
+  le panier.
+- Les paniers DummyJSON n'ont ni stock ni catégorie : le stock est demandé pour chaque produit au moment de
+  la fusion, et la catégorie est chargée avec le panier pour le moteur de promotions.
+- Une erreur n'empêche pas la connexion : le panier de l'invité est conservé et un message l'explique.
+- **Limite** : DummyJSON n'enregistre rien. Un article du compte retiré du panier revient à la connexion suivante.
+
+### Commande (`/commande`, store `app/stores/checkout.ts`)
+
+- **L'étape est dans l'URL** (`?etape=…`) : le bouton précédent fonctionne. `resolveCheckoutStep` empêche de
+  sauter une étape obligatoire.
+- **Coordonnées en mémoire seulement** : ce sont des données personnelles, elles ne vont ni dans un cookie ni
+  dans `localStorage`. Contrepartie : elles sont perdues au rechargement.
+- **Zod** : règles de validation et messages français au même endroit.
+- **Le panier n'est vidé qu'après la réponse** de `POST /carts/add` : un échec ne perd rien.
+- **Focus** sur le titre à chaque étape, et sur le récapitulatif après une erreur de saisie.
+- **Limite** : DummyJSON n'enregistre pas les commandes et renvoie toujours le même numéro.
+
+### Tests Playwright
+
+La connexion, le panier du compte et l'envoi de la commande sont simulés : la CI ne dépend pas du compte de
+démonstration. Ces tests ne vérifient donc pas la vraie API de connexion.
 
 ## Déploiement
 

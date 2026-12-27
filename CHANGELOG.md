@@ -4,6 +4,24 @@ Toutes les évolutions notables du projet sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions selon
 [Semantic Versioning](https://semver.org/lang/fr/).
 
+## [1.0.0] - Semaine 3
+
+### Ajouté
+
+- **Avis clients** sur la fiche produit : note moyenne, tri, filtre par notes et histogramme accessible (#33).
+- **Fusion du panier** de l'invité avec celui du compte à la connexion, résumée par un message (#34).
+- **Commande** (`/commande`) en 5 étapes : panier, connexion, coordonnées, livraison et paiement fictif,
+  confirmation. Utilisable entièrement au clavier (#35).
+- Tests Playwright du parcours de commande, exécutés en CI (#36).
+- Rapports Lighthouse et compte rendu d'accessibilité (#37).
+
+### Corrigé
+
+- Les adresses e-mail des auteurs d'avis n'apparaissent plus dans le HTML des fiches produit (#33).
+- Sur mobile, le bouton « + » du panier ne passe plus sous le prix (#35).
+- Le focus clavier n'est plus perdu après le retrait d'un article du panier (#35).
+- Contour de focus et bord des champs plus contrastés (#37).
+
 ## [0.2.0] - Semaine 2
 
 ### Ajouté
