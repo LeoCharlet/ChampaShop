@@ -11,6 +11,7 @@ const password = ref('')
 const shortSession = ref(false)
 const errorMessage = ref<string | null>(null)
 const submitting = ref(false)
+const isReady = useIsReady()
 const missingFields = ref<FieldError[]>([])
 
 // Étape 2 de la commande quand on vient de /commande
@@ -68,7 +69,8 @@ useSeoMeta({
 
     <p v-if="route.query.redirect" class="notice">Connectez-vous pour accéder à cette page.</p>
 
-    <form class="form" novalidate @submit.prevent="onSubmit">
+    <!-- post : sans JavaScript, un formulaire « get » écrirait la saisie dans l'URL -->
+    <form class="form" method="post" novalidate @submit.prevent="onSubmit">
       <FormErrorSummary :errors="missingFields" />
 
       <FormField
@@ -94,7 +96,7 @@ useSeoMeta({
 
       <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
 
-      <button type="submit" class="btn" :disabled="submitting">
+      <button type="submit" class="btn" :disabled="submitting || !isReady">
         {{ submitting ? 'Connexion…' : 'Se connecter' }}
       </button>
     </form>
